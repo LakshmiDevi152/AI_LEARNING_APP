@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emotion Learn AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f7ff;
+color:#222;
+overflow-x:hidden;
+}
+
+header{
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#4f46e5;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:white;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:20px;
+font-size:16px;
+font-weight:500;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 8%;
+background:linear-gradient(to right,#eef2ff,#ffffff);
+flex-wrap:wrap;
+}
+
+.hero-text{
+width:50%;
+}
+
+.hero-text h1{
+font-size:55px;
+color:#312e81;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:19px;
+line-height:1.8;
+margin-bottom:30px;
+color:#555;
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;
+font-size:18px;
+font-weight:600;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+cursor:pointer;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+.hero-image{
+width:45%;
+}
+
+.hero-image img{
+width:100%;
+}
+
+.section{
+padding:100px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+color:#312e81;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:24px;
+margin-bottom:15px;
+color:#4f46e5;
+}
+
+.card p{
+font-size:17px;
+line-height:1.8;
+color:#666;
+}
+
+.live-box{
+background:linear-gradient(to right,#4f46e5,#7c3aed);
+padding:50px;
+border-radius:25px;
+text-align:center;
+color:white;
+}
+
+.live-box h2{
+font-size:38px;
+margin-bottom:20px;
+}
+
+.live-box p{
+font-size:18px;
+margin-bottom:25px;
+}
+
+.video-area{
+margin-top:30px;
+display:flex;
+justify-content:center;
+}
+
+video{
+width:100%;
+max-width:650px;
+border-radius:20px;
+border:5px solid white;
+}
+
+.emotion-text{
+margin-top:25px;
+font-size:32px;
+font-weight:700;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.dashboard-card{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.dashboard-card h3{
+font-size:22px;
+margin-bottom:20px;
+color:#4f46e5;
+}
+
+.dashboard-card h1{
+font-size:42px;
+}
+
+.contact-box{
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+text-align:center;
+max-width:800px;
+margin:auto;
+}
+
+.contact-box p{
+font-size:18px;
+margin:18px 0;
+color:#555;
+}
+
+footer{
+background:#111827;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:80px;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-text{
+width:100%;
+margin-bottom:40px;
+}
+
+.hero-image{
+width:100%;
+}
+
+.hero-text h1{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Emotion Learn AI
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#live">Live AI</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>
+Smart Emotion Based Learning Platform
+</h1>
+
+<p>
+This platform detects student emotions using webcam and AI.
+Based on facial expressions the system identifies emotions and helps improve learning experience.
+</p>
+
+<button class="btn" onclick="startCamera()">
+Launch AI System
+</button>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+
+</div>
+
+</section>
+
+<section class="section" id="features">
+
+<h2 class="section-title">
+Advanced Features
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Emotion Detection</h3>
+<p>
+Detects emotions like happy, sad, angry, surprised and neutral using face recognition AI.
+</p>
+</div>
+
+<div class="card">
+<h3>Smart Learning</h3>
+<p>
+Learning content can be changed based on the student's mood and focus level.
+</p>
+</div>
+
+<div class="card">
+<h3>Analytics Dashboard</h3>
+<p>
+Tracks learning hours, focus score and emotion history in real time.
+</p>
+</div>
+
+<div class="card">
+<h3>AI Recommendations</h3>
+<p>
+Suggests useful study materials according to emotional condition.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="live">
+
+<div class="live-box">
+
+<h2>
+Live Emotion Detection
+</h2>
+
+<p>
+Click below button and allow camera access.
+</p>
+
+<button class="btn" onclick="startCamera()">
+Start Detection
+</button>
+
+<div class="video-area">
+
+<video id="video" autoplay muted></video>
+
+</div>
+
+<div class="emotion-text" id="emotionText">
+Emotion : Waiting...
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="dashboard">
+
+<h2 class="section-title">
+Student Dashboard
+</h2>
+
+<div class="dashboard">
+
+<div class="dashboard-card">
+<h3>Courses Completed</h3>
+<h1>12</h1>
+</div>
+
+<div class="dashboard-card">
+<h3>Focus Score</h3>
+<h1>89%</h1>
+</div>
+
+<div class="dashboard-card">
+<h3>Learning Hours</h3>
+<h1>120</h1>
+</div>
+
+<div class="dashboard-card">
+<h3>Current Emotion</h3>
+<h1 id="dashboardEmotion">...</h1>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="contact">
+
+<h2 class="section-title">
+Contact Us
+</h2>
+
+<div class="contact-box">
+
+<p><strong>Email :</strong> support@emotionlearnai.com</p>
+
+<p><strong>Phone :</strong> +91 9505817767</p>
+
+<p><strong>Location :</strong> Andhra Pradesh, India</p>
+
+<p>
+AI based student learning support platform project.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Emotion Learn AI
+</p>
+
+</footer>
+
+<script>
+
+const video = document.getElementById("video");
+
+async function loadModels(){
+
+await faceapi.nets.tinyFaceDetector.loadFromUri(
+'https://justadudewhohacks.github.io/face-api.js/models'
+);
+
+await faceapi.nets.faceExpressionNet.loadFromUri(
+'https://justadudewhohacks.github.io/face-api.js/models'
+);
+
+}
+
+loadModels();
+
+async function startCamera(){
+
+navigator.mediaDevices.getUserMedia({
+video:true
+})
+
+.then(function(stream){
+
+video.srcObject = stream;
+
+detectEmotion();
+
+})
+
+.catch(function(){
+
+alert("Please Allow Camera Access");
+
+});
+
+}
+
+async function detectEmotion(){
+
+setInterval(async()=>{
+
+const detections = await faceapi
+.detectSingleFace(
+video,
+new faceapi.TinyFaceDetectorOptions()
+)
+.withFaceExpressions();
+
+if(detections){
+
+const expressions = detections.expressions;
+
+const emotion = Object.keys(expressions).reduce(function(a,b){
+
+return expressions[a] > expressions[b] ? a : b;
+
+});
+
+document.getElementById("emotionText").innerHTML =
+"Emotion : " + emotion;
+
+document.getElementById("dashboardEmotion").innerHTML =
+emotion;
+
+}
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
